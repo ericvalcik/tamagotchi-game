@@ -24,23 +24,103 @@
       "sourceSize": { "w": 32, "h": 32 },
       "duration": 100
     },
-    "run1": {
+    "run-right1": {
       "frame": { "x": 128, "y": 0, "w": 32, "h": 32 },
       "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
       "sourceSize": { "w": 32, "h": 32 }
     },
-    "run2": {
+    "run-right2": {
       "frame": { "x": 160, "y": 0, "w": 32, "h": 32 },
       "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
       "sourceSize": { "w": 32, "h": 32 }
     },
-    "run3": {
+    "run-right3": {
       "frame": { "x": 192, "y": 0, "w": 32, "h": 32 },
       "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
       "sourceSize": { "w": 32, "h": 32 }
     },
-    "run4": {
+    "run-right4": {
       "frame": { "x": 224, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up-right1": {
+      "frame": { "x": 256, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up-right2": {
+      "frame": { "x": 288, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up-right3": {
+      "frame": { "x": 320, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up-right4": {
+      "frame": { "x": 352, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down-right1": {
+      "frame": { "x": 384, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down-right2": {
+      "frame": { "x": 416, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down-right3": {
+      "frame": { "x": 448, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down-right4": {
+      "frame": { "x": 480, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down1": {
+      "frame": { "x": 512, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down2": {
+      "frame": { "x": 544, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down3": {
+      "frame": { "x": 576, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-down4": {
+      "frame": { "x": 608, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up1": {
+      "frame": { "x": 640, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up2": {
+      "frame": { "x": 672, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up3": {
+      "frame": { "x": 704, "y": 0, "w": 32, "h": 32 },
+      "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
+      "sourceSize": { "w": 32, "h": 32 }
+    },
+    "run-up4": {
+      "frame": { "x": 736, "y": 0, "w": 32, "h": 32 },
       "spriteSourceSize": { "x": 0, "y": 0, "w": 32, "h": 32 },
       "sourceSize": { "w": 32, "h": 32 }
     }
@@ -48,7 +128,7 @@
   "meta": {
     "image": "ador.png",
     "format": "RGBA8888",
-    "size": { "w": 256, "h": 32 },
+    "size": { "w": 768, "h": 32 },
     "scale": "1"
   },
   "animations": {
@@ -80,6 +160,6 @@
       "idle1",
       "idle4"
     ],
-    "run": ["run1", "run2", "run3", "run4"]
+    "run-right": ["run-right1", "run-right2", "run-right3", "run-right4"]
   }
 }

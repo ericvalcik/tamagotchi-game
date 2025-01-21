@@ -54,3 +54,58 @@ export function keyboard(value: string) {
 
   return key;
 }
+
+export type Direction =
+  | "u"
+  | "ur"
+  | "r"
+  | "dr"
+  | "d"
+  | "dl"
+  | "l"
+  | "ul"
+  | undefined;
+
+export const getDirection = (
+  left: boolean,
+  right: boolean,
+  up: boolean,
+  down: boolean,
+): Direction => {
+  if (left && right && up && down) {
+    return undefined;
+  }
+  // up
+  if (up && !down && left === right) {
+    return "u";
+  }
+  // up-right
+  if (up && right && !left && !down) {
+    return "ur";
+  }
+  // right
+  if (right && !left && up === down) {
+    return "r";
+  }
+  // down-right
+  if (down && right && !up && !left) {
+    return "dr";
+  }
+  // down
+  if (down && !up && left === right) {
+    return "d";
+  }
+  // down-left
+  if (down && left && !right && !up) {
+    return "dl";
+  }
+  // left
+  if (left && !right && up === down) {
+    return "l";
+  }
+  // up-left
+  if (up && left && !right && !down) {
+    return "ul";
+  }
+  return undefined;
+};

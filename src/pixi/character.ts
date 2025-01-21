@@ -1,6 +1,6 @@
 import { Assets, AnimatedSprite, TickerCallback } from "pixi.js";
 import { app } from "./app";
-import { keyboard } from "./keyboard";
+import { Direction, getDirection, keyboard } from "./keyboard";
 
 export async function loadAdor() {
   // Load the bunny texture
@@ -13,7 +13,7 @@ export async function loadAdor() {
   adorIdle.anchor.set(0.5);
   adorIdle.position.set(app.screen.width / 2, app.screen.height / 2);
 
-  const adorRun = new AnimatedSprite(sheet.animations["run"]);
+  const adorRun = new AnimatedSprite(sheet.animations["run-right"]);
   adorRun.texture.source.scaleMode = "nearest";
   adorRun.animationSpeed = 0.12;
   adorRun.scale.set(4);
@@ -31,7 +31,7 @@ export async function loadAdor() {
   // Play the animation
   adorIdle.play();
   adorRun.play();
-  let loaded: "idle" | "run" = "idle";
+  let loaded: "idle" | "run-right" = "idle";
 
   // Listen for animate update
   app.ticker.add(() => {
@@ -39,9 +39,9 @@ export async function loadAdor() {
     if (running && loaded === "idle") {
       idleStage.visible = false;
       runStage.visible = true;
-      loaded = "run";
+      loaded = "run-right";
     }
-    if (!running && loaded === "run") {
+    if (!running && loaded === "run-right") {
       idleStage.visible = true;
       runStage.visible = false;
       loaded = "idle";
@@ -58,7 +58,7 @@ const getMapElement = (): HTMLElement => {
 };
 
 type SetupKeyboardReturn = {
-  getRunning: () => boolean;
+  getRunning: () => Direction;
 };
 
 const setupKeyboard = (): SetupKeyboardReturn => {
@@ -88,6 +88,7 @@ const setupKeyboard = (): SetupKeyboardReturn => {
   });
 
   return {
-    getRunning: () => left.isDown || right.isDown || up.isDown || down.isDown,
+    getRunning: () =>
+      getDirection(left.isDown, right.isDown, up.isDown, down.isDown),
   };
 };
