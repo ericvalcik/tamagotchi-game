@@ -71,19 +71,46 @@ const setupKeyboard = (): SetupKeyboardReturn => {
 
   // Listen for animate update
   app.ticker.add((time) => {
-    const toMove = 5 * time.deltaTime;
+    const toMove = 7 * time.deltaTime;
+    const diagonalToMove = toMove / Math.sqrt(2);
+    const direction = getDirection(
+      left.isDown,
+      right.isDown,
+      up.isDown,
+      down.isDown,
+    );
 
-    if (left.isDown) {
-      mapEl.scrollLeft -= toMove;
-    }
-    if (right.isDown) {
-      mapEl.scrollLeft += toMove;
-    }
-    if (down.isDown) {
-      mapEl.scrollTop += toMove;
-    }
-    if (up.isDown) {
-      mapEl.scrollTop -= toMove;
+    switch (direction) {
+      case "u":
+        mapEl.scrollTop -= toMove;
+        break;
+      case "ur":
+        mapEl.scrollTop -= diagonalToMove;
+        mapEl.scrollLeft += diagonalToMove;
+        break;
+      case "r":
+        mapEl.scrollLeft += toMove;
+        break;
+      case "dr":
+        mapEl.scrollTop += diagonalToMove;
+        mapEl.scrollLeft += diagonalToMove;
+        break;
+      case "d":
+        mapEl.scrollTop += toMove;
+        break;
+      case "dl":
+        mapEl.scrollTop += diagonalToMove;
+        mapEl.scrollLeft -= diagonalToMove;
+        break;
+      case "l":
+        mapEl.scrollLeft -= toMove;
+        break;
+      case "ul":
+        mapEl.scrollTop -= diagonalToMove;
+        mapEl.scrollLeft -= diagonalToMove;
+        break;
+      default:
+        break;
     }
   });
 
