@@ -160,6 +160,20 @@
       "idle1",
       "idle4"
     ],
-    "run-right": ["run-right1", "run-right2", "run-right3", "run-right4"]
+    "run-right": ["run-right1", "run-right2", "run-right3", "run-right4"],
+    "run-up": ["run-up1", "run-up2", "run-up3", "run-up4"],
+    "run-down": ["run-down1", "run-down2", "run-down3", "run-down4"],
+    "run-up-right": [
+      "run-up-right1",
+      "run-up-right2",
+      "run-up-right3",
+      "run-up-right4"
+    ],
+    "run-down-right": [
+      "run-down-right1",
+      "run-down-right2",
+      "run-down-right3",
+      "run-down-right4"
+    ]
   }
 }

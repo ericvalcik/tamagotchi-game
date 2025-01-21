@@ -64,7 +64,7 @@ export type Direction =
   | "dl"
   | "l"
   | "ul"
-  | undefined;
+  | "idle";
 
 export const getDirection = (
   left: boolean,
@@ -73,7 +73,7 @@ export const getDirection = (
   down: boolean,
 ): Direction => {
   if (left && right && up && down) {
-    return undefined;
+    return "idle";
   }
   // up
   if (up && !down && left === right) {
@@ -107,5 +107,5 @@ export const getDirection = (
   if (up && left && !right && !down) {
     return "ul";
   }
-  return undefined;
+  return "idle";
 };

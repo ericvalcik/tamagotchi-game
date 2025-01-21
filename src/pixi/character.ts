@@ -1,50 +1,38 @@
-import { Assets, AnimatedSprite, TickerCallback } from "pixi.js";
+import { Assets, AnimatedSprite } from "pixi.js";
 import { app } from "./app";
 import { Direction, getDirection, keyboard } from "./keyboard";
+import { loadAnimation } from "./lib";
 
 export async function loadAdor() {
   // Load the bunny texture
   const sheet = await Assets.load("/assets/ador.json");
 
-  const adorIdle = new AnimatedSprite(sheet.animations["idle"]);
-  adorIdle.texture.source.scaleMode = "nearest";
-  adorIdle.animationSpeed = 0.07;
-  adorIdle.scale.set(4);
-  adorIdle.anchor.set(0.5);
-  adorIdle.position.set(app.screen.width / 2, app.screen.height / 2);
+  // object to store the animated sprites
+  const ador: Record<Direction, AnimatedSprite> = {
+    idle: loadAnimation(app, sheet, "idle"),
+    u: loadAnimation(app, sheet, "run-up"),
+    ur: loadAnimation(app, sheet, "run-up-right"),
+    r: loadAnimation(app, sheet, "run-right"),
+    dr: loadAnimation(app, sheet, "run-down-right"),
+    d: loadAnimation(app, sheet, "run-down"),
+    dl: loadAnimation(app, sheet, "run-down-right", true),
+    l: loadAnimation(app, sheet, "run-right", true),
+    ul: loadAnimation(app, sheet, "run-up-right", true),
+  };
 
-  const adorRun = new AnimatedSprite(sheet.animations["run-right"]);
-  adorRun.texture.source.scaleMode = "nearest";
-  adorRun.animationSpeed = 0.12;
-  adorRun.scale.set(4);
-  adorRun.anchor.set(0.5);
-  adorRun.position.set(app.screen.width / 2, app.screen.height / 2);
+  ador["idle"].visible = true;
+  let lastDirection: Direction = "idle";
 
   // setup keyboard listeners
   const { getRunning } = setupKeyboard();
 
-  // Add the bunny to the stage
-  let idleStage = app.stage.addChild(adorIdle);
-  let runStage = app.stage.addChild(adorRun);
-  runStage.visible = false;
-
-  // Play the animation
-  adorIdle.play();
-  adorRun.play();
-  let loaded: "idle" | "run-right" = "idle";
-
   // Listen for animate update
   app.ticker.add(() => {
-    const running = getRunning();
-    if (running && loaded === "idle") {
-      idleStage.visible = false;
-      runStage.visible = true;
-      loaded = "run-right";
-    }
-    if (!running && loaded === "run-right") {
-      idleStage.visible = true;
-      runStage.visible = false;
-      loaded = "idle";
+    const direction = getRunning();
+    if (direction !== lastDirection) {
+      ador[lastDirection].visible = false;
+      ador[direction].visible = true;
+      lastDirection = direction;
     }
   });
 }
