@@ -12,6 +12,10 @@ div {
   scrollbar-width: none;
 }
 
+img {
+  image-rendering: pixelated;
+}
+
 div::-webkit-scrollbar {
   display: none;
 }

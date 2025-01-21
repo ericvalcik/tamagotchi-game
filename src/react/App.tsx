@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Controls } from "./components/Controls";
+import { ErixLogo } from "./components/ErixLogo";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -19,7 +20,7 @@ function App() {
       id="root-container"
     >
       <main className="py-[calc(50vh-70px)] px-[calc(50%-40px)] w-max">
-        <div className="h-[1000px] w-[800px] border-4 border-solid border-yellow-500 p-4">
+        <div className="h-[2000px] w-[1600px] border-4 border-solid border-yellow-500 p-4">
           <h1>Vite + React</h1>
           <div>
             <button
@@ -33,6 +34,7 @@ function App() {
             </p>
           </div>
           <Controls />
+          <ErixLogo className="ml-[1000px] mt-[500px]" />
         </div>
       </main>
     </div>
